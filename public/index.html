@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn raw CLI output into clean tables for spreadsheets and documents. Private, local, and beautifully simple.">
+  <meta name="theme-color" content="#f8f9f5">
+  <title>Tabula — CLI in. Table out.</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=IBM+Plex+Mono:wght@400;450;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M3 15h18"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></symbol>
+    <symbol id="i-braces" viewBox="0 0 24 24"><path d="M8 3H6a2 2 0 0 0-2 2v5l-2 2 2 2v5a2 2 0 0 0 2 2h2m8-18h2a2 2 0 0 1 2 2v5l2 2-2 2v5a2 2 0 0 1-2 2h-2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5m10.5-3a8 8 0 0 0-14-3L3 9m18 6-2.5 3a8 8 0 0 1-14-3"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/><path d="m20 2 .6 1.4L22 4l-1.4.6L20 6l-.6-1.4L18 4l1.4-.6L20 2Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10l-7-7Zm0 0v7h7M8 15h8m-8-3h3"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="m9 4 5 5-5 5m5-5H3m11 6 5 5m-5-5 5-5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 3v7m0 5v6M12 3v3m0 5v10m7-18v12m0 4v2"/><path d="M2 10h6v5H2zm7-4h6v5H9zm7 9h6v5h-6z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Tabula home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>tabula<span class="brand-period">.</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="#workspace">Workspace</a>
+      <a href="#how-it-works">How it works <span class="nav-arrow">↗</span></a>
+    </nav>
+    <div class="privacy-badge"><span class="green-dot"></span> Local &amp; private</div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span class="little-spark">✳</span> YOUR OUTPUT, ONLY BETTER</p>
+        <h1 id="page-title">CLI in.<br><span>Table out.</span></h1>
+      </div>
+      <div class="intro-aside">
+        <p>That wall of terminal output?<br><strong>It’s a table waiting to happen.</strong></p>
+        <span>Clean it up. Make it useful. Take it anywhere.<br>No scripts. No sign-ups. Just a really good converter.</span>
+        <div class="format-chips" aria-label="Supported formats"><span>JSON</span><span>CSV</span><span>KEY: VALUE</span><span>SPACE-ALIGNED</span></div>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace" aria-label="CLI data converter">
+      <div class="workspace-header">
+        <div class="document-name">
+          <svg class="icon"><use href="#i-file"/></svg>
+          <input id="document-name" value="Untitled conversion" aria-label="Document name" maxlength="80" spellcheck="false">
+          <span class="local-label">LOCAL WORKSPACE</span>
+        </div>
+        <button class="reset-button" id="reset" type="button" title="Clear input and start over"><svg class="icon"><use href="#i-refresh"/></svg> Start fresh</button>
+      </div>
+
+      <div class="converter">
+        <section class="input-pane" aria-labelledby="input-title">
+          <div class="pane-heading">
+            <div class="pane-title"><span class="step-number">01</span><h2 id="input-title">Your CLI output</h2></div>
+            <button class="text-button" id="paste" type="button"><svg class="icon"><use href="#i-clipboard"/></svg> Paste</button>
+          </div>
+          <div class="editor-shell" id="drop-zone">
+            <div class="editor-top"><span class="raw-badge"><span class="mini-terminal">&gt;_</span> RAW INPUT</span><span>txt &nbsp; log &nbsp; csv &nbsp; json</span></div>
+            <label class="sr-only" for="source">Paste your CLI output</label>
+            <textarea id="source" placeholder="Paste your CLI output here…
+
+Works with kubectl, docker ps, aws, gcloud,
+JSON, CSV, key-value pairs, and more." spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+            <div class="editor-bottom">
+              <div class="examples-wrap">
+                <button class="examples-button" id="examples-button" type="button" aria-expanded="false" aria-controls="examples-menu"><svg class="icon"><use href="#i-sparkle"/></svg> Try an example <svg class="icon small"><use href="#i-down"/></svg></button>
+                <div class="examples-menu" id="examples-menu" hidden>
+                  <p>MAKE YOURSELF AT HOME</p>
+                  <button type="button" data-example="services"><svg class="icon"><use href="#i-terminal"/></svg><span>Running services<small>Space-aligned CLI output</small></span><span>↗</span></button>
+                  <button type="button" data-example="json"><svg class="icon"><use href="#i-braces"/></svg><span>A list of people<small>JSON array of objects</small></span><span>↗</span></button>
+                  <button type="button" data-example="keyvalue"><svg class="icon"><use href="#i-code"/></svg><span>Deployment details<small>Key-value pairs</small></span><span>↗</span></button>
+                  <button type="button" data-example="csv"><svg class="icon"><use href="#i-table"/></svg><span>Quarterly revenue<small>Comma-separated values</small></span><span>↗</span></button>
+                </div>
+              </div>
+              <span class="character-count" id="character-count">0 characters</span>
+            </div>
+            <div class="drop-overlay" id="drop-overlay" hidden><svg class="icon"><use href="#i-file"/></svg><strong>Drop it. We’ll take it from here.</strong><span>.txt, .log, .csv, or .json</span></div>
+          </div>
+          <div class="parse-options">
+            <label class="select-field"><span>INPUT FORMAT</span><span class="select-wrap"><select id="input-format"><option value="auto">Auto-detect</option><option value="fixed">Whitespace table</option><option value="csv">CSV</option><option value="tsv">Tab-separated</option><option value="json">JSON</option><option value="keyvalue">Key-value pairs</option><option value="text">Plain text (one column)</option></select><svg class="icon small"><use href="#i-down"/></svg></span></label>
+            <label class="select-field delimiter-field" id="delimiter-field"><span>DELIMITER</span><span class="select-wrap"><select id="delimiter"><option value="auto">Default</option><option value="comma">Comma</option><option value="tab">Tab</option><option value="pipe">Pipe</option><option value="semicolon">Semicolon</option></select><svg class="icon small"><use href="#i-down"/></svg></span></label>
+            <label class="toggle-field" title="Use the first row as column names"><input type="checkbox" id="use-headers" role="switch" checked><span class="toggle-track"></span><span>First row is header</span></label>
+          </div>
+          <div class="convert-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></div>
+        </section>
+
+        <section class="output-pane" aria-labelledby="output-title">
+          <div class="pane-heading">
+            <div class="pane-title"><span class="step-number light">02</span><h2 id="output-title">Your clean table</h2><span class="detected-badge" id="detected-format">WHITESPACE TABLE</span></div>
+            <span class="ready-state" id="ready-state"><span class="green-dot"></span> Ready</span>
+          </div>
+          <div class="output-toolbar">
+            <div class="view-tabs" role="tablist" aria-label="Output view">
+              <button class="view-tab active" type="button" role="tab" aria-selected="true" aria-controls="table-view" id="tab-table" data-view="table"><svg class="icon"><use href="#i-table"/></svg> Table</button>
+              <button class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="code-view" id="tab-markdown" data-view="markdown" tabindex="-1">Markdown</button>
+              <button class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="code-view" id="tab-json" data-view="json" tabindex="-1">JSON</button>
+            </div>
+            <label class="table-search" id="search-wrap"><svg class="icon"><use href="#i-search"/></svg><input id="table-search" class="sr-only" type="search" placeholder="Find in table" aria-label="Find in table"></label>
+          </div>
+          <div class="table-view" id="table-view" role="tabpanel" aria-labelledby="tab-table">
+            <div class="table-scroll" id="table-scroll">
+              <table id="result-table"><caption class="sr-only">Formatted CLI data. Select a cell to edit it.</caption><thead></thead><tbody></tbody></table>
+            </div>
+            <div class="empty-state" id="empty-state" hidden><span class="empty-icon"><svg class="icon"><use href="#i-table"/></svg></span><h3>A little less raw.<br>A little more ready.</h3><p>Paste some output to see your table here.</p></div>
+          </div>
+          <div class="code-view" id="code-view" role="tabpanel" aria-labelledby="tab-markdown" hidden><div class="code-top"><span id="code-language">MARKDOWN</span><span>Ready to paste into your docs</span></div><pre><code id="code-output"></code></pre></div>
+          <div class="output-status"><span id="table-summary"><svg class="icon small"><use href="#i-table"/></svg> 0 rows <span>×</span> 0 columns</span><span><svg class="icon small"><use href="#i-lock"/></svg> Never leaves your browser</span></div>
+        </section>
+      </div>
+
+      <div class="warning" id="warning" role="status" hidden><svg class="icon"><use href="#i-info"/></svg><span id="warning-text"></span><button id="dismiss-warning" aria-label="Dismiss warning" type="button"><svg class="icon small"><use href="#i-x"/></svg></button></div>
+      <div class="action-bar">
+        <div class="action-note"><span class="action-spark">✳</span><div><strong>All cleaned up. Where to next?</strong><span>Copy it, download it, make something useful.</span></div></div>
+        <div class="actions">
+          <div class="download-control"><label class="sr-only" for="download-format">Download format</label><select id="download-format"><option value="csv">CSV · Excel / Sheets</option><option value="tsv">TSV · Spreadsheets</option><option value="markdown">Markdown · Docs</option><option value="html">HTML · Document</option><option value="json">JSON · Data</option></select><svg class="icon small"><use href="#i-down"/></svg><button id="download" class="download-button" type="button"><svg class="icon"><use href="#i-download"/></svg> Download</button></div>
+          <button class="copy-button" id="copy" type="button"><svg class="icon"><use href="#i-copy"/></svg><span>Copy for Sheets</span><kbd>⌘ ⇧ C</kbd></button>
+        </div>
+      </div>
+    </section>
+    <div class="under-workspace"><span><span class="green-dot"></span> No uploads. No accounts. No funny business.</span><span>Your data is processed right here, on your device.</span></div>
+
+    <section class="small-features" aria-label="Features">
+      <article><svg class="icon"><use href="#i-sparkle"/></svg><div><h3>Speaks fluent CLI</h3><p>JSON tables, space-aligned output, key-values, and more. Bring what you’ve got.</p></div></article>
+      <article><svg class="icon"><use href="#i-sliders"/></svg><div><h3>A little cleanup, a lot of control</h3><p>Tweak headers, edit cells, find values. Get your data just the way you want it.</p></div></article>
+      <article><svg class="icon"><use href="#i-expand"/></svg><div><h3>Plays well with others</h3><p>From your terminal to Sheets, Excel, Notion, or anywhere else you do your best work.</p></div></article>
+    </section>
+
+    <section class="how-it-works" id="how-it-works">
+      <div class="guide-intro"><p class="eyebrow">A SHORTCUT, NOT A DETOUR</p><h2>From raw to ready. <br>Three little steps.</h2></div>
+      <ol class="steps"><li><span>01</span><div><h3>Grab your output</h3><p>Copy it from your terminal and paste it in. Or drop in a whole file. No command to learn.</p></div></li><li><span>02</span><div><h3>Make it yours</h3><p>Pick a format, adjust your headers, or edit any cell. Auto-detect usually does the heavy lifting.</p></div></li><li><span>03</span><div><h3>Put it to work</h3><p>Copy straight into Sheets or download for docs. The formatting comes along for the ride.</p></div></li></ol>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>tabula<span class="brand-period">.</span></span></a><p>Less wrangling. More doing.</p><span>Built for the command-line curious. <span class="brand-period">↗</span></span></footer>
+  <div class="toast" id="toast" role="status"><span class="toast-icon"><svg class="icon small"><use href="#i-check"/></svg></span><span id="toast-text"></span></div>
+</body>
+</html>
